@@ -13,5 +13,3 @@ app.add_middleware(
 
 app.include_router(router)
 
-# Run with:
-# uvicorn main:app --reload

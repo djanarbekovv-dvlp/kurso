@@ -34,3 +34,17 @@ def save_result(task_id, ttype, text, correct_ans, user_ans, correct, points):
     )
     conn.commit()
     conn.close()
+
+
+def get_all_results(limit: int = 10):
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute("""
+        SELECT task_id, type, task_text, correct_answer, user_answer, correct, points, timestamp
+        FROM results
+        ORDER BY timestamp DESC
+        LIMIT ?
+    """, (limit,))
+    rows = cur.fetchall()
+    conn.close()
+    return rows

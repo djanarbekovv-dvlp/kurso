@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 import uuid
 from .generator import generate_arithmetic, generate_logic
-from .db import save_result
+from .db import save_result, get_all_results
 
 router = APIRouter()
 
@@ -46,3 +46,25 @@ def check_answer(payload: CheckIn):
     )
 
     return {"correct": correct, "correct_answer": rec["answer"], "points": points}
+
+
+
+@router.get("/stats")
+def stats():
+    rows = get_all_results()
+
+    return {
+        "count": len(rows),
+        "rows": [
+            {
+                "task_id": r[0],
+                "task_type": r[1],
+                "task_text": r[2],
+                "correct_answer": r[3],
+                "user_answer": r[4],
+                "correct": bool(r[5]),
+                "points": r[6],
+            }
+            for r in rows
+        ]
+    }

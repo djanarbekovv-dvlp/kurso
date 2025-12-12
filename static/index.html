@@ -5,17 +5,39 @@
     <title>Генератор задач</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 <div class="box">
+
     <h1>Генератор задач</h1>
-    <h2>Логика: Ответ True или False
-        Арифметика: Ответ должен быть десятичным</h2>
-    <div id="task">Нажмите кнопку</div>
+    <h2>Логика → True/False • Арифметика → целое число</h2>
+
+    <div id="task">Нажмите "Новая задача"</div>
+
+
     <input id="answer" placeholder="Ответ">
-    <button onclick="checkAnswer()">Ответить</button>
-    <button onclick="newTask()">Новая задача</button>
+
+
+    <button id="checkBtn">Ответить</button>
+    <button id="newTask">Новая задача</button>
+    <button id="hintBtn">Подсказка</button>
+
+
+    <div class="timer">
+        Таймер: <span id="timer">--</span> сек.
+    </div>
+
+
     <div id="result"></div>
+
+    <hr>
+
+
+    <h3>Статистика</h3>
+    <div id="stats">Пока нет данных</div>
+
 </div>
+
 <script src="main.js"></script>
 </body>
 </html>
